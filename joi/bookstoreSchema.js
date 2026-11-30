@@ -1,6 +1,28 @@
 import Joi from 'joi'
 import customMsgs from './customMsgs.js'
 
+const validGenres = [
+  'fantasy',
+  'science',
+  'fiction',
+  'romance',
+  'mystery',
+  'thriller',
+  'historical',
+  'horror',
+  'non-fiction',
+]
+
+const validOpenDays = [
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday',
+]
+
 const bookstoreJoiSchema = Joi.object({
   bookstore: Joi.object({
     name: Joi.string().required().max(100).messages(customMsgs),
@@ -12,17 +34,7 @@ const bookstoreJoiSchema = Joi.object({
           .items(
             Joi.string()
               .label('genre item')
-              .valid(
-                'fantasy',
-                'science',
-                'fiction',
-                'romance',
-                'mystery',
-                'thriller',
-                'historical',
-                'horror',
-                'non-fiction'
-              )
+              .valid(...validGenres)
               .messages(customMsgs)
           )
           .min(1)
@@ -30,17 +42,7 @@ const bookstoreJoiSchema = Joi.object({
           .messages(customMsgs),
         Joi.string()
           .label('genre item')
-          .valid(
-            'fantasy',
-            'science',
-            'fiction',
-            'romance',
-            'mystery',
-            'thriller',
-            'historical',
-            'horror',
-            'non-fiction'
-          )
+          .valid(...validGenres)
           .required()
           .messages(customMsgs)
       )
@@ -53,15 +55,7 @@ const bookstoreJoiSchema = Joi.object({
           .items(
             Joi.string()
               .label('day item')
-              .valid(
-                'Monday',
-                'Tuesday',
-                'Wednesday',
-                'Thursday',
-                'Friday',
-                'Saturday',
-                'Sunday'
-              )
+              .valid(...validOpenDays)
               .messages(customMsgs)
           )
           .min(1)
@@ -69,15 +63,7 @@ const bookstoreJoiSchema = Joi.object({
           .messages(customMsgs),
         Joi.string()
           .label('day item')
-          .valid(
-            'Monday',
-            'Tuesday',
-            'Wednesday',
-            'Thursday',
-            'Friday',
-            'Saturday',
-            'Sunday'
-          )
+          .valid(...validOpenDays)
           .required()
           .messages(customMsgs)
       )
@@ -87,3 +73,4 @@ const bookstoreJoiSchema = Joi.object({
 })
 
 export default bookstoreJoiSchema
+export { validGenres, validOpenDays }
