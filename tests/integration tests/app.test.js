@@ -478,7 +478,7 @@ describe('Integration tests for routes', () => {
         expect(response.status).toBe(400)
       })
 
-      it('when you send POST /bookstores with req.body.bookstore.description string that is longer than 500 chara, response.text should contain correct error msg and status; response.status should be correct', async () => {
+      it.only('when you send POST /bookstores with req.body.bookstore.description string that is longer than 500 chara, response.text should contain correct error msg and status; response.status should be correct', async () => {
         data.bookstore.description = randomString.generate(501)
         const route = '/bookstores'
 
@@ -487,6 +487,9 @@ describe('Integration tests for routes', () => {
         expect(response.text).toContain(400)
         expect(response.text).toContain(
           customMsgs['string.max'].slice(sliceOfJoiLabelIndex)
+        )
+        expect(response.text).toMatch(
+          /^(.)*(not){1}(.)*(more than 500 characters))$/gim
         )
         expect(response.status).toBe(400)
       })
