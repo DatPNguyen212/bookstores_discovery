@@ -483,9 +483,10 @@ describe('Integration tests for routes', () => {
         const route = '/bookstores'
 
         const response = await request(app).post(route).send(data)
+        const $ = cheerio.load(response.text)
 
         expect(response.text).toContain(400)
-        expect(response.text).toMatch(
+        expect($('.error-card__message').text()).toMatch(
           /^(.)*(not){1}(.)*(more than 500 characters)$/gim
         )
         expect(response.status).toBe(400)
