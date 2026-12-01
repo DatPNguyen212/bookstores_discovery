@@ -561,7 +561,7 @@ describe('Integration tests for routes', () => {
         expect(response.status).toBe(400)
       })
 
-      it.only('when you send POST /bookstores with req.body.bookstore.genres is an invalid genres string, response.text should contain correct error msg and status; response.status should be correct', async () => {
+      it('when you send POST /bookstores with req.body.bookstore.genres is an invalid genres string, response.text should contain correct error msg and status; response.status should be correct', async () => {
         data.bookstore.genres = 'banana'
         const route = '/bookstores'
 
@@ -570,8 +570,8 @@ describe('Integration tests for routes', () => {
         console.log(response.text)
 
         expect(response.text).toContain(400)
-        expect($('.error-card__message').text()).toMatch(
-          /^(.)*(can only have one of these values)(.)*(fantasy, science, fiction, romance, mystery, thriller, historical, horror, non-fiction)$/gim
+        expect($('.error-card__message').text()).toContain(
+          customMsgs['alternatives.types'].slice(sliceOfJoiLabelIndex)
         )
         expect(response.status).toBe(400)
       })
@@ -654,6 +654,19 @@ describe('Integration tests for routes', () => {
 
       it('when you send POST /bookstores with req.body.bookstore.openDays is NOT an array NOR is it a valid openDays string, response.text should contain correct error and msg; response.status should be correct', async () => {
         data.bookstore.openDays = 3
+        const route = '/bookstores'
+
+        const response = await request(app).post(route).send(data)
+
+        expect(response.text).toContain(400)
+        expect(response.text).toContain(
+          customMsgs['alternatives.types'].slice(sliceOfJoiLabelIndex)
+        )
+        expect(response.status).toBe(400)
+      })
+
+      it('when you send POST /bookstores with req.body.bookstore.openDays is an invalid openDays string, response.text should contain correct error and msg; response,status should be correct', async () => {
+        data.bookstore.openDays = 'banana'
         const route = '/bookstores'
 
         const response = await request(app).post(route).send(data)
