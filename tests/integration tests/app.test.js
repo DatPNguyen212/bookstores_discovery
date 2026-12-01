@@ -624,7 +624,7 @@ describe('Integration tests for routes', () => {
         expect(response.status).toBe(400)
       })
 
-      it('when you send POST /bookstores with req.body.bookstore.openDays has an invalid item, response.text should contain correct error msg and status; response.status should be correct', async () => {
+      it('when you send POST /bookstores with req.body.bookstore.openDays is an array that has an invalid item, response.text should contain correct error msg and status; response.status should be correct', async () => {
         data.bookstore.openDays = ['john', 'Monday']
         const route = '/bookstores'
 
