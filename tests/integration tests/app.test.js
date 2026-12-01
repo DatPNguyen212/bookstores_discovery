@@ -20,10 +20,6 @@ import catchAsync from '../../utils/catchAsync.js'
 import ExpressError from '../../utils/ExpressError.js'
 import customMsgs from '../../joi/customMsgs.js'
 import randomString from 'randomstring'
-import {
-  validGenresInMsg,
-  validOpenDaysInMsg,
-} from '../../joi/bookstoreSchema.js'
 
 const ObjectId = mongoose.Types.ObjectId
 
