@@ -20,6 +20,10 @@ import catchAsync from '../../utils/catchAsync.js'
 import ExpressError from '../../utils/ExpressError.js'
 import customMsgs from '../../joi/customMsgs.js'
 import randomString from 'randomstring'
+import {
+  validGenresInMsg,
+  validOpenDaysInMsg,
+} from '../../joi/bookstoreSchema.js'
 
 const ObjectId = mongoose.Types.ObjectId
 
@@ -557,15 +561,18 @@ describe('Integration tests for routes', () => {
         expect(response.status).toBe(400)
       })
 
-      it('when you send POST /bookstores with req.body.bookstore.genres is an invalid genres string, response.text should contain correct error msg and status; response.status should be correct', async () => {
+      it.only('when you send POST /bookstores with req.body.bookstore.genres is an invalid genres string, response.text should contain correct error msg and status; response.status should be correct', async () => {
         data.bookstore.genres = 'banana'
         const route = '/bookstores'
 
         const response = await request(app).post(route).send(data)
         const $ = cheerio.load(response.text)
+        console.log(response.text)
 
         expect(response.text).toContain(400)
-        expect($('.error-card__message').text()).toMatch()
+        expect($('.error-card__message').text()).toMatch(
+          /^(.)*(can only have one of these values)(.)*(fantasy, science, fiction, romance, mystery, thriller, historical, horror, non-fiction)$/gim
+        )
         expect(response.status).toBe(400)
       })
 

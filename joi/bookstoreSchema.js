@@ -12,6 +12,7 @@ const validGenres = [
   'horror',
   'non-fiction',
 ]
+const validGenresInMsg = validGenres.join(', ')
 
 const validOpenDays = [
   'Monday',
@@ -22,6 +23,7 @@ const validOpenDays = [
   'Saturday',
   'Sunday',
 ]
+const validOpenDaysInMsg = validOpenDays.join(', ')
 
 const bookstoreJoiSchema = Joi.object({
   bookstore: Joi.object({
@@ -73,4 +75,4 @@ const bookstoreJoiSchema = Joi.object({
 })
 
 export default bookstoreJoiSchema
-export { validGenres, validOpenDays }
+export { validGenres, validOpenDays, validGenresInMsg, validOpenDaysInMsg }
