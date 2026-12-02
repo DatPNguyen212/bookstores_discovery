@@ -1,6 +1,28 @@
 import Joi from 'joi'
 import customMsgs from './customMsgs.js'
 
+const VALID_GENRES = [
+  'fantasy',
+  'science',
+  'fiction',
+  'romance',
+  'mystery',
+  'thriller',
+  'historical',
+  'horror',
+  'non-fiction',
+]
+
+const VALID_OPEN_DAYS = [
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday',
+]
+
 const bookstoreJoiSchema = Joi.object({
   bookstore: Joi.object({
     name: Joi.string().required().max(100).messages(customMsgs),
@@ -12,36 +34,14 @@ const bookstoreJoiSchema = Joi.object({
           .items(
             Joi.string()
               .label('genre item')
-              .valid(
-                'fantasy',
-                'science',
-                'fiction',
-                'romance',
-                'mystery',
-                'thriller',
-                'historical',
-                'horror',
-                'non-fiction'
-              )
+              .valid(...VALID_GENRES)
               .messages(customMsgs)
           )
           .min(1)
-          .required()
           .messages(customMsgs),
         Joi.string()
           .label('genre item')
-          .valid(
-            'fantasy',
-            'science',
-            'fiction',
-            'romance',
-            'mystery',
-            'thriller',
-            'historical',
-            'horror',
-            'non-fiction'
-          )
-          .required()
+          .valid(...VALID_GENRES)
           .messages(customMsgs)
       )
       .required()
@@ -53,32 +53,14 @@ const bookstoreJoiSchema = Joi.object({
           .items(
             Joi.string()
               .label('day item')
-              .valid(
-                'Monday',
-                'Tuesday',
-                'Wednesday',
-                'Thursday',
-                'Friday',
-                'Saturday',
-                'Sunday'
-              )
+              .valid(...VALID_OPEN_DAYS)
               .messages(customMsgs)
           )
           .min(1)
-          .required()
           .messages(customMsgs),
         Joi.string()
           .label('day item')
-          .valid(
-            'Monday',
-            'Tuesday',
-            'Wednesday',
-            'Thursday',
-            'Friday',
-            'Saturday',
-            'Sunday'
-          )
-          .required()
+          .valid(...VALID_OPEN_DAYS)
           .messages(customMsgs)
       )
       .required()

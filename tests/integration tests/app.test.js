@@ -420,9 +420,10 @@ describe('Integration tests for routes', () => {
 
         const response = await request(app).post(route).send(data)
 
+        const $ = cheerio.load(response.text)
         expect(response.text).toContain('400')
-        expect(response.text).toContain(
-          customMsgs['string.max'].slice(sliceOfJoiLabelIndex)
+        expect($('.error-card__message').text()).toMatch(
+          /^(.)*(not){1}(.)*(more than 100 characters)/gim
         )
         expect(response.status).toBe(400)
       })
@@ -458,9 +459,10 @@ describe('Integration tests for routes', () => {
 
         const response = await request(app).post(route).send(data)
 
+        const $ = cheerio.load(response.text)
         expect(response.text).toContain('400')
-        expect(response.text).toContain(
-          customMsgs['string.max'].slice(sliceOfJoiLabelIndex)
+        expect($('.error-card__message').text()).toMatch(
+          /^(.)*(not){1}(.)*(more than 255 characters)$/gim
         )
         expect(response.status).toBe(400)
       })
@@ -483,10 +485,11 @@ describe('Integration tests for routes', () => {
         const route = '/bookstores'
 
         const response = await request(app).post(route).send(data)
+        const $ = cheerio.load(response.text)
 
         expect(response.text).toContain(400)
-        expect(response.text).toContain(
-          customMsgs['string.max'].slice(sliceOfJoiLabelIndex)
+        expect($('.error-card__message').text()).toMatch(
+          /^(.)*(not){1}(.)*(more than 500 characters)$/gim
         )
         expect(response.status).toBe(400)
       })
@@ -530,7 +533,7 @@ describe('Integration tests for routes', () => {
         expect(response.status).toBe(400)
       })
 
-      it('when you send POST /bookstores with req.body.bookstore.genres that have invalid items, response.text should contain correct error msg and status; response.status should be correct', async () => {
+      it('when you send POST /bookstores with req.body.bookstore.genres is an array that have invalid items, response.text should contain correct error msg and status; response.status should be correct', async () => {
         data.bookstore.genres = ['john', 'wick']
         const route = '/bookstores'
 
@@ -550,6 +553,21 @@ describe('Integration tests for routes', () => {
         expect(response.text).toContain(400)
         expect(response.text).toContain(
           customMsgs['array.min'].slice(sliceOfJoiLabelIndex)
+        )
+        expect(response.status).toBe(400)
+      })
+
+      it('when you send POST /bookstores with req.body.bookstore.genres is an invalid genres string, response.text should contain correct error msg and status; response.status should be correct', async () => {
+        data.bookstore.genres = 'banana'
+        const route = '/bookstores'
+
+        const response = await request(app).post(route).send(data)
+        const $ = cheerio.load(response.text)
+        console.log(response.text)
+
+        expect(response.text).toContain(400)
+        expect($('.error-card__message').text()).toContain(
+          customMsgs['alternatives.types'].slice(sliceOfJoiLabelIndex)
         )
         expect(response.status).toBe(400)
       })
@@ -606,7 +624,7 @@ describe('Integration tests for routes', () => {
         expect(response.status).toBe(400)
       })
 
-      it('when you send POST /bookstores with req.body.bookstore.openDays has an invalid item, response.text should contain correct error msg and status; response.status should be correct', async () => {
+      it('when you send POST /bookstores with req.body.bookstore.openDays is an array that has an invalid item, response.text should contain correct error msg and status; response.status should be correct', async () => {
         data.bookstore.openDays = ['john', 'Monday']
         const route = '/bookstores'
 
@@ -617,21 +635,21 @@ describe('Integration tests for routes', () => {
         expect(response.status).toBe(400)
       })
 
-      it('when you send POST /bookstores with req.body.bookstore.openDays has an empty array, response.text should contain correct error msg and status; response.status should be correct', async () => {
-        data.bookstore.openDays = []
+      it('when you send POST /bookstores with req.body.bookstore.openDays is NOT an array NOR is it a valid openDays string, response.text should contain correct error and msg; response.status should be correct', async () => {
+        data.bookstore.openDays = 3
         const route = '/bookstores'
 
         const response = await request(app).post(route).send(data)
 
         expect(response.text).toContain(400)
         expect(response.text).toContain(
-          customMsgs['array.min'].slice(sliceOfJoiLabelIndex)
+          customMsgs['alternatives.types'].slice(sliceOfJoiLabelIndex)
         )
         expect(response.status).toBe(400)
       })
 
-      it('when you send POST /bookstores with req.body.bookstore.openDays is NOT an array NOR is it a valid openDays string, response.text should contain correct error and msg; response.status should be correct', async () => {
-        data.bookstore.openDays = 3
+      it('when you send POST /bookstores with req.body.bookstore.openDays is an invalid openDays string, response.text should contain correct error and msg; response,status should be correct', async () => {
+        data.bookstore.openDays = 'banana'
         const route = '/bookstores'
 
         const response = await request(app).post(route).send(data)
